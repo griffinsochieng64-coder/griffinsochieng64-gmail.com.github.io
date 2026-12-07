@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Griffins Ochieng Odhiambo | Portfolio</title>
+  <meta name="description" content="Portfolio of Griffins Ochieng Odhiambo: Full Stack Developer, Cybersecurity Analyst and Python enthusiast.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#home">Griffins Ochieng Odhiambo</a>
+    <button id="menu-btn" class="icon-btn menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">Menu</button>
+    <nav id="nav" class="nav" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <button id="theme-btn" class="icon-btn" aria-label="Switch to dark mode">Dark mode</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <p class="kicker">Full Stack Developer | Cybersecurity Analyst | Python Enthusiast</p>
+        <h1>Hi, I'm Griffins Ochieng Odhiambo.</h1>
+        <p class="lead">I build web applications, write Python, and study how to keep systems secure. I'm a final-year Computer Science student at JOOUST, looking for an attachment where I can build real things and learn from a team.</p>
+        <p><a class="btn" href="#projects">See my projects</a> <a class="btn btn-ghost" href="#contact">Get in touch</a></p>
+      </div>
+      <img class="portrait" src="photo.jpg" alt="Portrait of Griffins Ochieng Odhiambo" width="260" height="260">
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2>About me</h2>
+      <p>I am a Computer Science student at Jaramogi Oginga Odinga University of Science and Technology (JOOUST), graduating in 2027. I work across the full stack, from the page a visitor sees to the code behind it, and I pay attention to security. I like turning a plain idea into something people can actually use.</p>
+
+      <div class="two-col">
+        <div>
+          <h3>Education</h3>
+          <ul class="timeline">
+            <li><strong>BSc. in Computer Science</strong><br>Jaramogi Oginga Odinga University of Science and Technology (JOOUST)<br>Expected graduation: 2027</li>
+            <li><strong>Kenya Certificate of Secondary Education</strong><br>Add your school and year</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Skills</h3>
+          <ul class="chips">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li><li>Full stack development</li><li>Cybersecurity analysis</li><li>Git &amp; GitHub</li><li>Responsive design</li><li>Teamwork</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" data-filter="group" aria-pressed="false">Group</button>
+        <button class="filter" data-filter="individual" aria-pressed="false">Individual</button>
+      </div>
+
+      <div class="grid">
+        <article class="card" data-type="group">
+          <h3>Group project: Cafeteria (Group 6)</h3>
+          <p>Our group web application for the Web Application Technologies unit (ICB 3215). Describe your role here, for example the pages or features you built.</p>
+          <p><a href="https://evans-otieno.github.io/ICB3215-GROUP-6-CAFETERIA/">View the group project</a></p>
+        </article>
+        <article class="card" data-type="individual">
+          <h3>This portfolio</h3>
+          <p>A responsive personal site with a contact form, form validation and a dark/light mode, hosted free on GitHub Pages.</p>
+          <p><a href="https://github.com/griffinsochieng64-coder/griffinsochieng64-coder.github.io">View the code</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="two-col">
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <p class="error" id="name-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <p class="error" id="email-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+            <p class="error" id="message-error" role="alert"></p>
+          </div>
+          <button class="btn" type="submit">Send message</button>
+          <p id="form-status" class="status" role="status"></p>
+        </form>
+
+        <div>
+          <h3>Find me online</h3>
+          <ul class="links">
+            <li><a href="mailto:griffinsochieng64@gmail.com">griffinsochieng64@gmail.com</a></li>
+            <li><a href="https://github.com/griffinsochieng64-coder">GitHub: griffinsochieng64-coder</a></li>
+            <li><a href="https://www.linkedin.com/in/YOUR-LINKEDIN">LinkedIn profile</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Griffins Ochieng Odhiambo</p>
+  </footer>
+</body>
+        </html>
