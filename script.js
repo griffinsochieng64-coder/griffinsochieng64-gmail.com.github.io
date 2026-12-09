@@ -5,6 +5,23 @@
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  // Theme Toggle Logic
+  const themeToggle = document.getElementById('themeToggle');
+  const themeIcon = themeToggle.querySelector('.theme-toggle__icon');
+  const currentTheme = localStorage.getItem('theme') || 'dark';
+
+  // Set initial icon based on theme
+  themeIcon.textContent = currentTheme === 'light' ? '🌙' : '☀️';
+
+  themeToggle.addEventListener('click', () => {
+    let theme = localStorage.getItem('theme') || 'dark';
+    let newTheme = theme === 'dark' ? 'light' : 'dark';
+    
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    themeIcon.textContent = newTheme === 'light' ? '🌙' : '☀️';
+  });
+
   // Counters
   const counters = document.querySelectorAll('[data-count]');
   const animateCounter = (el) => {
