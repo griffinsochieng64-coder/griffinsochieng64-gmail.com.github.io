@@ -1,124 +1,73 @@
-// ---------- Mobile menu ----------
-const menuBtn = document.getElementById("menu-btn");
-const nav = document.getElementById("nav");
+(function () {
+  'use strict';
 
-menuBtn.addEventListener("click", function () {
-  const isOpen = nav.classList.toggle("open");
-  menuBtn.setAttribute("aria-expanded", String(isOpen));
-  menuBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-});
+  // Footer Year
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-nav.addEventListener("click", function (e) {
-  if (e.target.tagName === "A") {
-    nav.classList.remove("open");
-    menuBtn.setAttribute("aria-expanded", "false");
+  // Counters
+  const counters = document.querySelectorAll('[data-count]');
+  const animateCounter = (el) => {
+    const target = parseInt(el.dataset.count, 10) || 0;
+    const duration = 1400;
+    const start = performance.now();
+    const step = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(target * eased);
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    };
+    requestAnimationFrame(step);
+  };
+
+  const counterObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.5 }
+  );
+  counters.forEach((c) => counterObserver.observe(c));
+
+  // Nav Scrolled State
+  const nav = document.getElementById('nav');
+  if (nav) {
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
-});
 
-// ---------- Dark / light mode ----------
-const themeBtn = document.getElementById("theme-btn");
-const root = document.documentElement;
-
-function applyTheme(theme) {
-  root.setAttribute("data-theme", theme);
-  const toDark = theme === "light";
-  themeBtn.textContent = toDark ? "Dark mode" : "Light mode";
-  themeBtn.setAttribute("aria-label", toDark ? "Switch to dark mode" : "Switch to light mode");
-}
-
-let savedTheme = "dark"; // dark is the default look
-try {
-  savedTheme = localStorage.getItem("theme") || "dark";
-} catch (err) {
-  savedTheme = "dark";
-}
-applyTheme(savedTheme);
-
-themeBtn.addEventListener("click", function () {
-  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  applyTheme(next);
-  try { localStorage.setItem("theme", next); } catch (err) { /* storage unavailable */ }
-});
-
-// ---------- Project filter ----------
-const filterButtons = document.querySelectorAll(".filter");
-const cards = document.querySelectorAll(".card");
-
-filterButtons.forEach(function (btn) {
-  btn.addEventListener("click", function () {
-    const type = btn.dataset.filter;
-    filterButtons.forEach(function (b) {
-      const active = b === btn;
-      b.classList.toggle("active", active);
-      b.setAttribute("aria-pressed", String(active));
+  // Mobile Nav Toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
     });
-    cards.forEach(function (card) {
-      card.hidden = !(type === "all" || card.dataset.type === type);
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Smooth Scroll
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (id.length < 2) return;
+      const target = document.querySelector(id);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
   });
-});
-
-// ---------- Contact form validation ----------
-const form = document.getElementById("contact-form");
-const statusEl = document.getElementById("form-status");
-
-function setError(input, message) {
-  const errorEl = document.getElementById(input.id + "-error");
-  errorEl.textContent = message;
-  input.classList.toggle("invalid", message !== "");
-  input.setAttribute("aria-invalid", message !== "" ? "true" : "false");
-  return message === "";
-}
-
-function validateName() {
-  const input = form.elements["name"];
-  const value = input.value.trim();
-  if (value === "") return setError(input, "Enter your name.");
-  if (value.length < 2) return setError(input, "Your name must have at least 2 characters.");
-  return setError(input, "");
-}
-
-function validateEmail() {
-  const input = form.elements["email"];
-  const value = input.value.trim();
-  const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (value === "") return setError(input, "Enter your email address.");
-  if (!pattern.test(value)) return setError(input, "Enter a valid email, like name@example.com.");
-  return setError(input, "");
-}
-
-function validateMessage() {
-  const input = form.elements["message"];
-  const value = input.value.trim();
-  if (value === "") return setError(input, "Write a message.");
-  if (value.length < 10) return setError(input, "Your message must have at least 10 characters.");
-  return setError(input, "");
-}
-
-form.elements["name"].addEventListener("blur", validateName);
-form.elements["email"].addEventListener("blur", validateEmail);
-form.elements["message"].addEventListener("blur", validateMessage);
-
-form.addEventListener("submit", function (e) {
-  e.preventDefault();
-  statusEl.textContent = "";
-
-  const results = [validateName(), validateEmail(), validateMessage()];
-  const firstBad = form.querySelector(".invalid");
-
-  if (firstBad) {
-    firstBad.focus();
-    return;
-  }
-
-  // No server on GitHub Pages, so open the visitor's email app with the message filled in.
-  const name = form.elements["name"].value.trim();
-  const email = form.elements["email"].value.trim();
-  const message = form.elements["message"].value.trim();
-  const subject = encodeURIComponent("Portfolio message from " + name);
-  const body = encodeURIComponent(message + "\n\nFrom: " + name + " (" + email + ")");
-  window.location.href = "mailto:griffinsochieng64@gmail.com?subject=" + subject + "&body=" + body;
-
-  statusEl.textContent = "Thanks, " + name + ". Your email app is opening so you can send the message.";
-  form.reset();
-});
+})();
