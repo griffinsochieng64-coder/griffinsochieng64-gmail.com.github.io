@@ -12,7 +12,7 @@
   --border:    #232b45;
   --btc:       #7FA3E8;
   --btc-dim:   #4a639c;
-  --gold:      #F3D9A4;
+  --gold:      #E58FB5;
   --green:     #00FF9C;
   --text:      #F2EEE8;
   --muted:     #9aa3b8;
@@ -47,7 +47,7 @@ body::before {
   position: fixed; inset: 0;
   background:
     radial-gradient(circle at 15% 0%,   rgba(127,163,232,.10), transparent 45%),
-    radial-gradient(circle at 85% 100%, rgba(243,217,164,.06), transparent 42%),
+    radial-gradient(circle at 85% 100%, rgba(229,143,181,.06), transparent 42%),
     linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.6)),
     url('assets/galaxy-bg.jpg') center / cover no-repeat;
   z-index: -1;
@@ -89,7 +89,7 @@ body::before {
 }
 .btn--primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 34px -8px rgba(127,163,232,.75), 0 0 0 1px rgba(243,217,164,.4);
+  box-shadow: 0 10px 34px -8px rgba(127,163,232,.75), 0 0 0 1px rgba(229,143,181,.4);
 }
 .btn--ghost {
   border-color: var(--border);
@@ -203,7 +203,7 @@ body::before {
   padding: 1.6rem;
   box-shadow:
     0 30px 60px -30px rgba(0,0,0,.85),
-    inset 0 1px 0 rgba(243,217,164,.06),
+    inset 0 1px 0 rgba(229,143,181,.06),
     0 0 0 1px rgba(127,163,232,.05);
 }
 .verified {
@@ -228,7 +228,7 @@ body::before {
 .stat__num {
   font-family: var(--mono); font-size: 1.8rem; font-weight: 700;
   color: var(--gold); display: inline-block;
-  text-shadow: 0 0 18px rgba(243,217,164,.35);
+  text-shadow: 0 0 18px rgba(229,143,181,.35);
 }
 .stat__plus { font-family: var(--mono); color: var(--btc); font-size: 1.2rem; }
 .stat__label {
@@ -503,7 +503,7 @@ body::before {
   font-family: var(--mono); font-size: .82rem; color: var(--btc);
   transition: color .2s, text-shadow .2s;
 }
-.footer__top:hover { color: var(--gold); text-shadow: 0 0 10px rgba(243,217,164,.6); }
+.footer__top:hover { color: var(--gold); text-shadow: 0 0 10px rgba(229,143,181,.6); }
 
 /* ============================================================
    PHOTO READABILITY — frosted surfaces over the background
