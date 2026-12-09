@@ -3,8 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="GRIFFINS OCHIENG— Cybersecurity Analyst & Full Stack Engineer. JOOUST. Secure web apps, SIEM, and threat analysis." />
-  <title>GRIFFINS OCHIENG — Cybersecurity & Full Stack</title>
+  <meta name="description" content="GRIFFIN OCHIENG ODHIAMBO — Cybersecurity Analyst & Full Stack Engineer. JOOUST. Secure web apps, SIEM, and threat analysis." />
+  <title>GRIFFIN OCHIENG ODHIAMBO — Cybersecurity & Full Stack</title>
+  <!-- Prevent flash of wrong theme -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -14,27 +23,36 @@
 
   <!-- ============ NAV ============ -->
   <nav class="nav" id="nav">
-    <a href="#top" class="nav__brand">GO<span>_</span></a>
-    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="nav__links" id="navLinks">
-      <li><a href="#about">About</a></li>
-      <li><a href="#strengths">Skills</a></li>
-      <li><a href="#toolkit">Toolkit</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#journey">Journey</a></li>
-      <li><a href="#certs">Certs</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <a href="#top" class="nav__brand">GOD<span>_</span></a>
+    
+    <div class="nav__right">
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#strengths">Skills</a></li>
+        <li><a href="#toolkit">Toolkit</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#certs">Certs</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      
+      <!-- Theme Toggle Button -->
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-toggle__icon">☀️</span>
+      </button>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
 
   <!-- ============ HERO ============ -->
   <header class="hero" id="top">
     <div class="hero__grid">
       <div class="hero__content">
-        <p class="eyebrow">Yooh!!!</p>
-        <h1 class="hero__title">GRIFFINS<br /><span>Ochieng </span></h1>
+        <p class="eyebrow">Hi there, I'm</p>
+        <h1 class="hero__title">GRIFFIN<br /><span>OCHIENG ODHIAMBO</span></h1>
         <p class="hero__role">Cybersecurity Analyst &amp; Full Stack Engineer</p>
         <p class="hero__tagline">
           Cybersecurity Analyst and Full Stack Engineer based in Kenya, studying at JOOUST. 
@@ -112,7 +130,7 @@
     </div>
 
     <div class="about__grid">
-      <div class="about__avatar" aria-hidden="true">GO</div>
+      <div class="about__avatar" aria-hidden="true">GOD</div>
       <div class="about__body">
         <p>
           I'm a Cybersecurity Analyst and Full Stack Engineer who enjoys the whole journey — designing a clean
@@ -406,7 +424,6 @@
         +254 746 978 419 | JOOUST, Kenya
       </p>
       <div class="contact__links">
-        <!-- Updated Email Address Here -->
         <a href="mailto:griffinsochieng64@gmail.com" class="btn btn--primary">Email me</a>
         <a href="https://evans-otieno.github.io/ICB3215-GROUP-6-CAFETERIA/" class="btn btn--ghost" target="_blank" rel="noopener">Live project</a>
         <a href="https://github.com/" class="btn btn--ghost" target="_blank" rel="noopener">GitHub</a>
@@ -415,10 +432,10 @@
   </section>
 
   <footer class="footer">
-    <p>© <span id="year"></span> Griffin Ochieng Odhiambo — Built with HTML, CSS &amp; JavaScript.</p>
+    <p>© <span id="year"></span> GRIFFIN OCHIENG ODHIAMBO — Built with HTML, CSS &amp; JavaScript.</p>
     <a href="#top" class="footer__top">Back to top ↑</a>
   </footer>
 
   <script src="script.js"></script>
 </body>
-        </html>
+  </html>
