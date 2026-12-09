@@ -348,6 +348,7 @@ body::before {
    GRIDS / CARDS
    ============================================================ */
 .grid { display: grid; gap: 1rem; }
+.grid--2 { grid-template-columns: repeat(2, 1fr); }
 .grid--3 { grid-template-columns: repeat(3, 1fr); }
 .grid--4 { grid-template-columns: repeat(4, 1fr); }
 
@@ -511,7 +512,7 @@ body::before {
 @media (max-width: 980px) {
   .hero__grid { grid-template-columns: 1fr; }
   .pillars { grid-template-columns: repeat(2, 1fr); }
-  .grid--3, .grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .grid--2, .grid--3, .grid--4 { grid-template-columns: repeat(2, 1fr); }
   .about__counters { grid-template-columns: repeat(2, 1fr); }
   .about__grid { grid-template-columns: 1fr; text-align: center; }
   .about__avatar { margin: 0 auto; }
@@ -530,7 +531,7 @@ body::before {
   .nav__links.open { transform: none; }
   .nav__links li { padding: .6rem 0; }
   .nav__toggle { display: flex; }
-  .pillars, .grid--3, .grid--4, .about__counters { grid-template-columns: 1fr; }
+  .pillars, .grid--2, .grid--3, .grid--4, .about__counters { grid-template-columns: 1fr; }
   .section { padding: 4rem 1.2rem; }
   .hero { padding-top: 3rem; }
   .footer { flex-direction: column; text-align: center; }
@@ -541,4 +542,4 @@ body::before {
     animation-duration: .001ms !important;
     transition-duration: .001ms !important;
   }
-   }
+                              }
