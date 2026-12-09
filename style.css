@@ -414,12 +414,12 @@ body::before {
   position: relative;
   overflow: hidden;
 }
+/* --- GLITCH FIX: Removed the scan-line animation --- */
 .project::before {
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
   background: linear-gradient(90deg, transparent, var(--btc), var(--gold), var(--btc), transparent);
-  animation: scan 4s linear infinite;
+  opacity: 1; /* Kept static to prevent mobile rendering crash */
 }
-@keyframes scan { 0%,100% { opacity: .4; } 50% { opacity: 1; } }
 .project__meta {
   font-family: var(--mono); font-size: .72rem; color: var(--btc);
   letter-spacing: .1em; text-transform: uppercase; margin-bottom: .6rem;
@@ -514,13 +514,13 @@ body::before {
 .footer__top:hover { color: var(--gold); text-shadow: 0 0 10px rgba(255,200,87,.6); }
 
 /* ============================================================
-   REVEAL ANIMATION
+   REVEAL ANIMATION (FIXED: Text is visible by default now)
    ============================================================ */
 .reveal {
-  opacity: 0; transform: translateY(28px);
+  opacity: 1; /* Changed from 0 to 1 so it never hides */
+  transform: translateY(0);
   transition: opacity .7s var(--ease), transform .7s var(--ease);
 }
-.reveal.is-visible { opacity: 1; transform: none; }
 
 /* ============================================================
    RESPONSIVE
@@ -551,8 +551,4 @@ body::before {
   .section { padding: 4rem 1.2rem; }
   .hero { padding-top: 3rem; }
   .footer { flex-direction: column; text-align: center; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .001ms !important;
+     }
