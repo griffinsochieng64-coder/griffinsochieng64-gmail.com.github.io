@@ -1,20 +1,21 @@
 /* ============================================================
    Griffin Ochieng Odhiambo — Portfolio Styles
-   BITCOIN HACKER theme: warm black + Bitcoin orange + gold
+   GALAXY theme: Andromeda photo background + starlight blue + cream gold
+   Photo path: assets/galaxy-bg.jpg
    ============================================================ */
 
 :root {
-  --bg:        #0a0806;
-  --bg-alt:    #100b07;
-  --surface:   #15100b;
-  --surface-2: #1c150e;
-  --border:    #2a1f14;
-  --btc:       #F7931A;
-  --btc-dim:   #b86e12;
-  --gold:      #FFC857;
+  --bg:        #000;
+  --bg-alt:    rgba(8,11,22,.55);
+  --surface:   rgba(12,16,30,.62);
+  --surface-2: rgba(18,24,44,.74);
+  --border:    #232b45;
+  --btc:       #7FA3E8;
+  --btc-dim:   #4a639c;
+  --gold:      #F3D9A4;
   --green:     #00FF9C;
-  --text:      #F5EFE6;
-  --muted:     #8a7d6e;
+  --text:      #F2EEE8;
+  --muted:     #9aa3b8;
   --mono:      'JetBrains Mono', 'Courier New', monospace;
   --sans:      'Inter', system-ui, -apple-system, sans-serif;
   --radius:    14px;
@@ -40,17 +41,15 @@ h1, h2, h3, h4 { line-height: 1.15; margin: 0 0 .6em; font-weight: 600; letter-s
 p { margin: 0 0 1em; color: var(--muted); }
 ul { margin: 0; padding: 0; list-style: none; }
 
-/* ---------- Background texture ---------- */
+/* ---------- Photo background ---------- */
 body::before {
   content: "";
   position: fixed; inset: 0;
   background:
-    radial-gradient(circle at 15% 0%,   rgba(247,147,26,.14), transparent 45%),
-    radial-gradient(circle at 85% 100%, rgba(255,200,87,.08), transparent 42%),
-    radial-gradient(circle at 50% 50%,  rgba(247,147,26,.03), transparent 60%),
-    linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 100% 80px,
-    linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 80px 100%;
-  opacity: .45;
+    radial-gradient(circle at 15% 0%,   rgba(127,163,232,.10), transparent 45%),
+    radial-gradient(circle at 85% 100%, rgba(243,217,164,.06), transparent 42%),
+    linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.6)),
+    url('assets/galaxy-bg.jpg') center / cover no-repeat;
   z-index: -1;
   pointer-events: none;
 }
@@ -84,13 +83,13 @@ body::before {
 }
 .btn--primary {
   background: linear-gradient(135deg, var(--btc), var(--gold));
-  color: #1a0f02;
+  color: #0a0e1a;
   font-weight: 700;
-  box-shadow: 0 0 0 0 rgba(247,147,26,.5);
+  box-shadow: 0 0 0 0 rgba(127,163,232,.5);
 }
 .btn--primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 34px -8px rgba(247,147,26,.75), 0 0 0 1px rgba(255,200,87,.4);
+  box-shadow: 0 10px 34px -8px rgba(127,163,232,.75), 0 0 0 1px rgba(243,217,164,.4);
 }
 .btn--ghost {
   border-color: var(--border);
@@ -101,7 +100,7 @@ body::before {
   border-color: var(--btc);
   color: var(--btc);
   transform: translateY(-2px);
-  box-shadow: 0 0 18px -4px rgba(247,147,26,.4);
+  box-shadow: 0 0 18px -4px rgba(127,163,232,.4);
 }
 
 /* ============================================================
@@ -113,11 +112,11 @@ body::before {
   padding: 1rem 1.5rem;
   max-width: var(--max); margin: 0 auto;
   backdrop-filter: blur(12px);
-  background: rgba(10,8,6,.55);
+  background: rgba(5,7,14,.55);
   transition: background .3s, border-color .3s;
   border-bottom: 1px solid transparent;
 }
-.nav.scrolled { background: rgba(10,8,6,.94); border-bottom-color: var(--border); }
+.nav.scrolled { background: rgba(5,7,14,.94); border-bottom-color: var(--border); }
 .nav__brand {
   font-family: var(--mono); font-weight: 700; font-size: 1.1rem;
   color: var(--text); letter-spacing: .04em;
@@ -125,7 +124,7 @@ body::before {
 .nav__brand span {
   color: var(--btc);
   animation: blink 1.2s steps(2) infinite;
-  text-shadow: 0 0 8px rgba(247,147,26,.8);
+  text-shadow: 0 0 8px rgba(127,163,232,.8);
 }
 @keyframes blink { 50% { opacity: 0; } }
 
@@ -193,7 +192,7 @@ body::before {
 }
 .tags li:hover {
   border-color: var(--btc); color: var(--gold);
-  box-shadow: 0 0 14px -4px rgba(247,147,26,.6);
+  box-shadow: 0 0 14px -4px rgba(127,163,232,.6);
 }
 
 .hero__cta { display: flex; gap: .8rem; flex-wrap: wrap; }
@@ -204,8 +203,8 @@ body::before {
   padding: 1.6rem;
   box-shadow:
     0 30px 60px -30px rgba(0,0,0,.85),
-    inset 0 1px 0 rgba(255,200,87,.06),
-    0 0 0 1px rgba(247,147,26,.05);
+    inset 0 1px 0 rgba(243,217,164,.06),
+    0 0 0 1px rgba(127,163,232,.05);
 }
 .verified {
   display: flex; align-items: center; gap: .6rem;
@@ -229,7 +228,7 @@ body::before {
 .stat__num {
   font-family: var(--mono); font-size: 1.8rem; font-weight: 700;
   color: var(--gold); display: inline-block;
-  text-shadow: 0 0 18px rgba(255,200,87,.35);
+  text-shadow: 0 0 18px rgba(243,217,164,.35);
 }
 .stat__plus { font-family: var(--mono); color: var(--btc); font-size: 1.2rem; }
 .stat__label {
@@ -250,7 +249,7 @@ body::before {
 .chain__bar i {
   display: block; height: 100%; width: 0;
   background: linear-gradient(90deg, var(--btc-dim), var(--btc), var(--gold));
-  box-shadow: 0 0 12px rgba(247,147,26,.8);
+  box-shadow: 0 0 12px rgba(127,163,232,.8);
   animation: seal 2.4s var(--ease) forwards .5s;
 }
 @keyframes seal { to { width: 100%; } }
@@ -282,7 +281,7 @@ body::before {
 .pillar:hover {
   border-color: var(--btc-dim);
   transform: translateY(-4px);
-  box-shadow: 0 20px 40px -20px rgba(247,147,26,.4);
+  box-shadow: 0 20px 40px -20px rgba(127,163,232,.4);
 }
 .pillar:hover::after { transform: scaleX(1); }
 .pillar__num {
@@ -307,9 +306,9 @@ body::before {
   background: radial-gradient(circle at 30% 30%, var(--surface-2), var(--bg-alt));
   border: 1px solid var(--btc-dim);
   box-shadow:
-    inset 0 0 60px rgba(247,147,26,.15),
+    inset 0 0 60px rgba(127,163,232,.15),
     0 20px 50px -20px rgba(0,0,0,.8),
-    0 0 40px -10px rgba(247,147,26,.4);
+    0 0 40px -10px rgba(127,163,232,.4);
   position: relative;
 }
 .about__avatar::after {
@@ -331,12 +330,12 @@ body::before {
 }
 .counter:hover {
   border-color: var(--btc-dim);
-  box-shadow: 0 0 30px -10px rgba(247,147,26,.4);
+  box-shadow: 0 0 30px -10px rgba(127,163,232,.4);
 }
 .counter__num {
   font-family: var(--mono); font-size: 2.2rem; font-weight: 700;
   color: var(--btc);
-  text-shadow: 0 0 20px rgba(247,147,26,.4);
+  text-shadow: 0 0 20px rgba(127,163,232,.4);
 }
 .counter__plus { font-family: var(--mono); color: var(--gold); font-size: 1.4rem; }
 .counter__label {
@@ -368,7 +367,7 @@ body::before {
 .card:hover {
   border-color: var(--btc-dim); transform: translateY(-4px);
   background: var(--surface-2);
-  box-shadow: 0 22px 44px -22px rgba(247,147,26,.45);
+  box-shadow: 0 22px 44px -22px rgba(127,163,232,.45);
 }
 .card:hover::before { width: 100%; }
 .card h3 { font-size: 1.1rem; color: var(--text); margin-bottom: .6rem; }
@@ -395,7 +394,7 @@ body::before {
 }
 .tool:hover {
   border-color: var(--btc-dim); transform: translateY(-3px);
-  box-shadow: 0 14px 30px -16px rgba(247,147,26,.5);
+  box-shadow: 0 14px 30px -16px rgba(127,163,232,.5);
 }
 .tool__name { font-family: var(--mono); font-size: .92rem; color: var(--text); }
 .tool:hover .tool__name { color: var(--gold); }
@@ -409,7 +408,7 @@ body::before {
   background: linear-gradient(160deg, var(--surface), var(--bg-alt));
   border: 1px solid var(--border); border-radius: var(--radius);
   max-width: 760px;
-  box-shadow: 0 0 0 1px rgba(247,147,26,.05), 0 30px 60px -30px rgba(0,0,0,.8);
+  box-shadow: 0 0 0 1px rgba(127,163,232,.05), 0 30px 60px -30px rgba(0,0,0,.8);
   position: relative;
   overflow: hidden;
 }
@@ -439,7 +438,7 @@ body::before {
   display: grid; place-items: center;
   background: var(--bg); border: 1px solid var(--btc);
   font-family: var(--mono); font-size: .7rem; color: var(--btc);
-  box-shadow: 0 0 14px -2px rgba(247,147,26,.6);
+  box-shadow: 0 0 14px -2px rgba(127,163,232,.6);
 }
 .timeline__item h4 { color: var(--text); font-size: 1rem; margin-bottom: .3rem; }
 .timeline__item p { font-size: .9rem; margin: 0; }
@@ -457,13 +456,13 @@ body::before {
 .step::after {
   content: ""; position: absolute; right: -40%; top: -40%;
   width: 120%; height: 120%;
-  background: radial-gradient(circle, rgba(247,147,26,.08), transparent 60%);
+  background: radial-gradient(circle, rgba(127,163,232,.08), transparent 60%);
   opacity: 0; transition: opacity .4s;
   pointer-events: none;
 }
 .step:hover {
   border-color: var(--btc-dim); transform: translateY(-4px);
-  box-shadow: 0 22px 44px -22px rgba(247,147,26,.45);
+  box-shadow: 0 22px 44px -22px rgba(127,163,232,.45);
 }
 .step:hover::after { opacity: 1; }
 .step__k {
@@ -480,10 +479,10 @@ body::before {
   text-align: center; max-width: 720px; margin: 0 auto;
   padding: 3.5rem 2rem;
   background:
-    radial-gradient(circle at 50% 0%, rgba(247,147,26,.12), transparent 60%),
+    radial-gradient(circle at 50% 0%, rgba(127,163,232,.12), transparent 60%),
     linear-gradient(160deg, var(--surface), var(--bg-alt));
   border: 1px solid var(--border); border-radius: var(--radius);
-  box-shadow: 0 0 60px -20px rgba(247,147,26,.25);
+  box-shadow: 0 0 60px -20px rgba(127,163,232,.25);
 }
 .contact__inner h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); color: var(--text); }
 .contact__sub { margin-bottom: 2rem; }
@@ -504,7 +503,16 @@ body::before {
   font-family: var(--mono); font-size: .82rem; color: var(--btc);
   transition: color .2s, text-shadow .2s;
 }
-.footer__top:hover { color: var(--gold); text-shadow: 0 0 10px rgba(255,200,87,.6); }
+.footer__top:hover { color: var(--gold); text-shadow: 0 0 10px rgba(243,217,164,.6); }
+
+/* ============================================================
+   PHOTO READABILITY — frosted surfaces over the background
+   ============================================================ */
+.card, .pillar, .tool, .step, .counter,
+.project, .hero__panel, .contact__inner {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
 
 /* ============================================================
    RESPONSIVE
@@ -522,7 +530,7 @@ body::before {
   .nav__links {
     position: fixed; inset: 64px 0 auto 0;
     flex-direction: column; gap: 0;
-    background: rgba(10,8,6,.98);
+    background: rgba(5,7,14,.98);
     border-bottom: 1px solid var(--border);
     padding: 1rem 1.5rem;
     transform: translateY(-120%);
@@ -548,20 +556,5 @@ body::before {
    PHOTOS — About avatar + Contact portrait
    ============================================================ */
 .about__avatar { overflow: visible; }
-.about__avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-.contact__photo {
-  width: 120px;
-  height: 120px;
-  object-fit: cover;
-  border-radius: 50%;
-  margin: 0 auto 1.4rem;
-  border: 1px solid var(--btc-dim);
-  box-shadow: 0 0 40px -10px rgba(247,147,26,.5);
-                    }
+.about__ava  }
              
