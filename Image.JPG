@@ -1,0 +1,11 @@
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(circle at 15% 0%,   rgba(127,163,232,.10), transparent 45%),
+    radial-gradient(circle at 85% 100%, rgba(243,217,164,.06), transparent 42%),
+    linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.6)),
+    url('assets/galaxy-bg.jpg') center / cover no-repeat;
+  z-index: -1;
+  pointer-events: none;
+}
